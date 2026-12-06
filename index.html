@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>TikTok-Anmeldung</title>
+<meta name="robots" content="noindex">
+<style>body{font-family:sans-serif;background:#000;color:#eee;padding:40px}</style></head>
+<body><p>Weiter zu n8n … (funktioniert nur im Heimnetz)</p>
+<script>
+// TikTok only allows https redirect URIs; this page passes code+state on to n8n at home.
+location.replace("http://192.168.178.123:5678/webhook/tiktok-callback" + location.search);
+</script></body></html>
