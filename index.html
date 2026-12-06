@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><title>TikTok-Anmeldung</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X2117j6cmGB6Wfq4bfsFX3ATv7tZqPk478BR8Rd7Kyc='; style-src 'unsafe-inline'">
 <style>body{font-family:sans-serif;background:#000;color:#eee;padding:40px}</style></head>
-<body><p>Weiter zu n8n … (funktioniert nur im Heimnetz)</p>
+<body><p>Weiter … (funktioniert nur im Heimnetz des Besitzers)</p>
 <script>
-// TikTok only allows https redirect URIs; this page passes code+state on to n8n at home.
-location.replace("http://192.168.178.123:5678/webhook/tiktok-callback" + location.search);
+// TikTok only allows https redirect URIs. Only the OAuth answer (code, state, scopes, error) is passed on,
+// to a private home-network address that is not reachable from the internet.
+var q = new URLSearchParams(location.search), o = new URLSearchParams();
+["code", "state", "scopes", "error", "error_description"].forEach(function (k) { if (q.has(k)) o.set(k, q.get(k).slice(0, 2000)); });
+location.replace("http://192.168.178.123:5678/webhook/tiktok-callback?" + o.toString());
 </script></body></html>
